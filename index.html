@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>رسالة عيد</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: tahoma;
+        overflow: hidden;
+        background-color: #7a2cff;
+      }
+
+      /* صور الخلفية على الجانبين متحركة */
+      .bg-left,
+      .bg-right {
+        position: fixed;
+        top: 0;
+        width: 150px;
+        height: 150px;
+        background-size: cover;
+        background-repeat: no-repeat;
+        z-index: 0;
+        animation: floatBg 15s ease-in-out infinite alternate;
+      }
+
+      .bg-left {
+        left: 10px;
+        background-image: url("left.JFIF"); /* الصورة اليسرى من جهازك */
+      }
+
+      .bg-right {
+        right: 10px;
+        background-image: url("right.png"); /* الصورة اليمنى من جهازك */
+      }
+
+      @keyframes floatBg {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(30px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      /* الصندوق */
+      .container {
+        text-align: center;
+        background: rgba(255, 158, 207, 0.85);
+        padding: 40px;
+        border-radius: 20px;
+        color: white;
+        z-index: 2;
+        position: relative;
+      }
+
+      button {
+        padding: 15px 40px;
+        border: none;
+        border-radius: 30px;
+        background: #ff6fa5;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+        background: #ff4f8f;
+      }
+
+      .message {
+        display: none;
+        max-width: 600px;
+        line-height: 2;
+        font-size: 22px;
+      }
+
+      .title {
+        font-size: 26px;
+        margin-bottom: 20px;
+        color: white;
+      }
+
+      .text {
+        color: red;
+      }
+
+      /* القلوب */
+      .heart {
+        position: absolute;
+        color: #ff4f8f;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* زينة العيد */
+      .star {
+        position: absolute;
+        font-size: 25px;
+        color: #ffd700;
+        animation: spin 5s linear infinite alternate;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(180deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- صور الخلفية المتحركة -->
+    <div class="bg-left"></div>
+    <div class="bg-right"></div>
+
+    <!-- القلوب -->
+    <div class="heart" style="left: 10%">❤️</div>
+    <div class="heart" style="left: 25%">❤️</div>
+    <div class="heart" style="left: 40%">❤️</div>
+    <div class="heart" style="left: 60%">❤️</div>
+    <div class="heart" style="left: 80%">❤️</div>
+
+    <!-- زينة -->
+    <div class="star" style="top: 10%; left: 15%">⭐</div>
+    <div class="star" style="top: 20%; right: 20%">✨</div>
+    <div class="star" style="bottom: 20%; left: 30%">🌙</div>
+    <div class="star" style="bottom: 15%; right: 10%">⭐</div>
+
+    <!-- الصفحة الأولى -->
+    <div class="container" id="start">
+      <h2>رهف</h2>
+      <button onclick="showMessage()">اخلص</button>
+    </div>
+
+    <!-- الرسالة -->
+    <div class="container message" id="msg">
+      <div class="title">من محمد إلى رهوف</div>
+      <div class="text">
+        هنيئًا لك العيدُ الذي أنتِ عيده<br /><br />
+        وإنكِ من فيضِ البهاءِ تزيدينه<br /><br />
+        وإني إذا أهداكِ غيري وروده<br /><br />
+        سأُهديكِ قلبًا أنتِ فيهِ وريده<br /><br />
+        كل عام وأنتِ عيدي ❤️
+      </div>
+    </div>
+
+    <script>
+      function showMessage() {
+        document.getElementById("start").style.display = "none";
+        document.getElementById("msg").style.display = "block";
+      }
+    </script>
+  </body>
+</html>
